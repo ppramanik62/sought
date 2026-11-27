@@ -1,0 +1,36 @@
+{"id": "de-01", "kind": "keyword", "query": "change data capture transaction log", "relevant": [{"note": "Concepts/Data Ingestion/Change Data Capture.md", "grade": 2}, {"note": "Tools/Data Ingestion/Debezium.md", "grade": 1}]}
+{"id": "de-02", "kind": "keyword", "query": "medallion bronze silver gold layers", "relevant": [{"note": "Concepts/Data Architecture/Medallion Architecture.md", "grade": 2}]}
+{"id": "de-03", "kind": "keyword", "query": "sargable query", "relevant": [{"note": "Concepts/Sargable Expressions.md", "grade": 2}]}
+{"id": "de-04", "kind": "keyword", "query": "claim check pattern", "relevant": [{"note": "Concepts/Software Engineering/Claim Check Pattern.md", "grade": 2}]}
+{"id": "de-05", "kind": "keyword", "query": "data vault hubs links satellites", "relevant": [{"note": "Concepts/Data Modeling/Data Vault Modeling.md", "grade": 2}]}
+{"id": "de-06", "kind": "keyword", "query": "great expectations pipeline debt", "relevant": [{"note": "Tools/Data Quality/Great Expectations.md", "grade": 2}]}
+{"id": "de-07", "kind": "keyword", "query": "parquet file format", "relevant": [{"note": "Tools/File Formats/Apache Parquet.md", "grade": 2}]}
+{"id": "de-08", "kind": "keyword", "query": "CAP theorem", "relevant": [{"note": "Concepts/Software Engineering/CAP Theorem.md", "grade": 2}]}
+{"id": "de-09", "kind": "keyword", "query": "duckdb", "relevant": [{"note": "Tools/Databases/DuckDB.md", "grade": 2}]}
+{"id": "de-10", "kind": "keyword", "query": "terraform", "relevant": [{"note": "Tools/Terraform.md", "grade": 2}, {"note": "Concepts/Software Engineering/Infrastructure as Code.md", "grade": 1}]}
+{"id": "de-11", "kind": "keyword", "query": "kappa architecture", "relevant": [{"note": "Concepts/Data Architecture/Kappa Architecture.md", "grade": 2}]}
+{"id": "de-12", "kind": "keyword", "query": "OBT wide tables", "relevant": [{"note": "Concepts/Data Modeling/One Big Table.md", "grade": 2}, {"note": "Concepts/Data Modeling/Denormalization.md", "grade": 1}]}
+{"id": "de-13", "kind": "paraphrase", "query": "only load the rows that changed since the last run", "relevant": [{"note": "Concepts/Data Ingestion/Delta Load.md", "grade": 2}, {"note": "Concepts/Data Ingestion/Change Data Capture.md", "grade": 1}]}
+{"id": "de-14", "kind": "paraphrase", "query": "delete the destination table and reload all of it every time", "relevant": [{"note": "Concepts/Data Ingestion/Full Load.md", "grade": 2}]}
+{"id": "de-15", "kind": "paraphrase", "query": "will a cloud certificate help me get a data engineering job", "relevant": [{"note": "FAQ/Is getting X certification going to help me get hired.md", "grade": 2}]}
+{"id": "de-16", "kind": "paraphrase", "query": "free public data to practice on", "relevant": [{"note": "FAQ/Where can I find datasets to practice with.md", "grade": 2}]}
+{"id": "de-17", "kind": "paraphrase", "query": "unit tests for data quality on Spark", "relevant": [{"note": "Tools/Data Quality/Deequ.md", "grade": 2}, {"note": "Concepts/Software Engineering/Data Unit Test.md", "grade": 1}, {"note": "Tools/Data Quality/Great Expectations.md", "grade": 1}, {"note": "Guides/Testing Your Data Pipeline.md", "grade": 1}]}
+{"id": "de-18", "kind": "paraphrase", "query": "put a large payload in storage and send only a reference in the message", "relevant": [{"note": "Concepts/Software Engineering/Claim Check Pattern.md", "grade": 2}]}
+{"id": "de-19", "kind": "paraphrase", "query": "combine a batch layer with a streaming speed layer", "relevant": [{"note": "Concepts/Data Architecture/Lambda Architecture.md", "grade": 2}, {"note": "Concepts/Data Architecture/Kappa Architecture.md", "grade": 1}]}
+{"id": "de-20", "kind": "paraphrase", "query": "domain teams own their data as a product", "relevant": [{"note": "Concepts/Data Architecture/Data Mesh.md", "grade": 2}]}
+{"id": "de-21", "kind": "paraphrase", "query": "replay every change to rebuild application state at any point in time", "relevant": [{"note": "Concepts/Software Engineering/Event Sourcing Pattern.md", "grade": 2}]}
+{"id": "de-22", "kind": "paraphrase", "query": "formal agreement between data producers and consumers about schema and SLAs", "relevant": [{"note": "Concepts/Data Management/Data Contract.md", "grade": 2}]}
+{"id": "de-23", "kind": "paraphrase", "query": "reduce the cloud bill for compute and storage", "relevant": [{"note": "Guides/Cost Optimization in the Cloud.md", "grade": 2}]}
+{"id": "de-24", "kind": "paraphrase", "query": "why should I write tests for my pipelines", "relevant": [{"note": "Guides/Testing Your Data Pipeline.md", "grade": 2}, {"note": "Concepts/Software Engineering/Data Unit Test.md", "grade": 1}]}
+{"id": "de-25", "kind": "paraphrase", "query": "stream inserts, updates and deletes from a database into Kafka", "relevant": [{"note": "Tools/Data Ingestion/Debezium.md", "grade": 2}, {"note": "Concepts/Data Ingestion/Change Data Capture.md", "grade": 1}]}
+{"id": "de-26", "kind": "no-overlap", "query": "safe to rerun a job without dupes", "relevant": [{"note": "Concepts/Software Engineering/Idempotence.md", "grade": 2}]}
+{"id": "de-27", "kind": "no-overlap", "query": "buy a bigger machine", "relevant": [{"note": "Concepts/Software Engineering/Vertical Scaling.md", "grade": 2}]}
+{"id": "de-28", "kind": "no-overlap", "query": "spread work across extra boxes", "relevant": [{"note": "Concepts/Software Engineering/Horizontal Scaling.md", "grade": 2}]}
+{"id": "de-29", "kind": "no-overlap", "query": "frozen tier for old backups you seldom open", "relevant": [{"note": "Tools/Data Stores/Amazon S3 Glacier.md", "grade": 2}]}
+{"id": "de-30", "kind": "no-overlap", "query": "launch docker images without provisioning machines", "relevant": [{"note": "Tools/Compute/AWS Fargate.md", "grade": 2}, {"note": "Tools/Compute/AWS Lambda.md", "grade": 1}]}
+{"id": "de-31", "kind": "no-overlap", "query": "why replicated clusters cannot stay perfect when cables get cut", "relevant": [{"note": "Concepts/Software Engineering/CAP Theorem.md", "grade": 2}]}
+{"id": "de-32", "kind": "no-overlap", "query": "sub-millisecond lookups for a scoreboard", "relevant": [{"note": "Concepts/Data Storage/In-Memory Database.md", "grade": 2}, {"note": "Tools/Databases/Redis.md", "grade": 1}]}
+{"id": "de-33", "kind": "no-overlap", "query": "thermometer telemetry every second", "relevant": [{"note": "Concepts/Data Storage/Timeseries Database.md", "grade": 2}]}
+{"id": "de-34", "kind": "no-overlap", "query": "friend-of-friend recommendations", "relevant": [{"note": "Concepts/Data Storage/Graph Database.md", "grade": 2}]}
+{"id": "de-35", "kind": "no-overlap", "query": "broadcast an event to several downstream listeners", "relevant": [{"note": "Concepts/Software Engineering/Fan-out.md", "grade": 2}, {"note": "Concepts/Software Engineering/Publisher-Subscriber Pattern.md", "grade": 1}]}
+{"id": "de-36", "kind": "no-overlap", "query": "a smaller store just for the accounting team", "relevant": [{"note": "Concepts/Data Architecture/Data Mart.md", "grade": 2}]}

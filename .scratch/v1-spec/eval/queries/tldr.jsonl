@@ -1,0 +1,34 @@
+{"id": "tl-01", "kind": "keyword", "query": "tar extract archive", "relevant": [{"note": "common/tar.md", "grade": 2}]}
+{"id": "tl-02", "kind": "keyword", "query": "rsync", "relevant": [{"note": "common/rsync.md", "grade": 2}]}
+{"id": "tl-03", "kind": "keyword", "query": "ffmpeg convert video", "relevant": [{"note": "common/ffmpeg.md", "grade": 2}]}
+{"id": "tl-04", "kind": "keyword", "query": "chmod permissions", "relevant": [{"note": "common/chmod.md", "grade": 2}]}
+{"id": "tl-05", "kind": "keyword", "query": "crontab", "relevant": [{"note": "common/crontab.md", "grade": 2}]}
+{"id": "tl-06", "kind": "keyword", "query": "ssh-keygen", "relevant": [{"note": "common/ssh-keygen.md", "grade": 2}]}
+{"id": "tl-07", "kind": "keyword", "query": "journalctl", "relevant": [{"note": "linux/journalctl.md", "grade": 2}]}
+{"id": "tl-08", "kind": "keyword", "query": "git rebase", "relevant": [{"note": "common/git-rebase.md", "grade": 2}, {"note": "common/git-rebase-patch.md", "grade": 1}]}
+{"id": "tl-09", "kind": "keyword", "query": "jq json", "relevant": [{"note": "common/jq.md", "grade": 2}]}
+{"id": "tl-10", "kind": "keyword", "query": "systemctl restart service", "relevant": [{"note": "linux/systemctl.md", "grade": 2}]}
+{"id": "tl-11", "kind": "keyword", "query": "nmap port scan", "relevant": [{"note": "common/nmap.md", "grade": 2}]}
+{"id": "tl-12", "kind": "keyword", "query": "grep recursive search", "relevant": [{"note": "common/grep.md", "grade": 2}]}
+{"id": "tl-13", "kind": "paraphrase", "query": "which process is listening on a port", "relevant": [{"note": "common/lsof.md", "grade": 2}, {"note": "linux/ss.md", "grade": 2}, {"note": "linux/fuser.md", "grade": 1}, {"note": "common/netstat.md", "grade": 1}]}
+{"id": "tl-14", "kind": "paraphrase", "query": "copy a file to a remote server over ssh", "relevant": [{"note": "common/scp.md", "grade": 2}, {"note": "common/rsync.md", "grade": 1}, {"note": "common/sftp.md", "grade": 1}]}
+{"id": "tl-15", "kind": "paraphrase", "query": "find files larger than a given size", "relevant": [{"note": "common/find.md", "grade": 2}, {"note": "common/fd.md", "grade": 1}]}
+{"id": "tl-16", "kind": "paraphrase", "query": "show how much disk space each folder uses", "relevant": [{"note": "common/du.md", "grade": 2}, {"note": "common/ncdu.md", "grade": 1}, {"note": "common/dust.md", "grade": 1}]}
+{"id": "tl-17", "kind": "paraphrase", "query": "undo the last git commit", "relevant": [{"note": "common/git-reset.md", "grade": 2}, {"note": "common/git-revert.md", "grade": 1}]}
+{"id": "tl-18", "kind": "paraphrase", "query": "replace text in a file from the command line", "relevant": [{"note": "common/sed.md", "grade": 2}, {"note": "common/sd.md", "grade": 1}, {"note": "openbsd/sed.md", "grade": 1}, {"note": "osx/sed.md", "grade": 1}]}
+{"id": "tl-19", "kind": "paraphrase", "query": "download a video from youtube", "relevant": [{"note": "common/yt-dlp.md", "grade": 2}, {"note": "common/youtube-dl.md", "grade": 2}]}
+{"id": "tl-20", "kind": "paraphrase", "query": "resize an image", "relevant": [{"note": "common/magick.md", "grade": 2}, {"note": "common/ffmpeg.md", "grade": 1}, {"note": "common/magick-mogrify.md", "grade": 2}]}
+{"id": "tl-21", "kind": "paraphrase", "query": "count the lines in a file", "relevant": [{"note": "common/wc.md", "grade": 2}, {"note": "osx/wc.md", "grade": 1}]}
+{"id": "tl-22", "kind": "paraphrase", "query": "follow a log file as new lines are written", "relevant": [{"note": "common/tail.md", "grade": 2}, {"note": "linux/journalctl.md", "grade": 1}]}
+{"id": "tl-23", "kind": "paraphrase", "query": "change who owns a file", "relevant": [{"note": "common/chown.md", "grade": 2}]}
+{"id": "tl-24", "kind": "paraphrase", "query": "run a command at a set time every day", "relevant": [{"note": "common/crontab.md", "grade": 2}, {"note": "linux/systemctl.md", "grade": 1}]}
+{"id": "tl-25", "kind": "no-overlap", "query": "squeeze a folder into one bundle", "relevant": [{"note": "common/tar.md", "grade": 2}, {"note": "common/zip.md", "grade": 1}, {"note": "common/7z.md", "grade": 1}]}
+{"id": "tl-26", "kind": "no-overlap", "query": "who is hogging the cpu", "relevant": [{"note": "linux/top.md", "grade": 2}, {"note": "osx/top.md", "grade": 1}, {"note": "common/htop.md", "grade": 1}, {"note": "common/btop.md", "grade": 1}]}
+{"id": "tl-27", "kind": "no-overlap", "query": "fetch a webpage in the terminal", "relevant": [{"note": "common/curl.md", "grade": 2}, {"note": "common/wget.md", "grade": 1}]}
+{"id": "tl-28", "kind": "no-overlap", "query": "prove a download was not tampered with", "relevant": [{"note": "common/sha256sum.md", "grade": 2}, {"note": "common/gpg.md", "grade": 1}]}
+{"id": "tl-29", "kind": "no-overlap", "query": "keep my shell jobs going after I disconnect", "relevant": [{"note": "common/tmux.md", "grade": 2}, {"note": "common/screen.md", "grade": 1}, {"note": "common/nohup.md", "grade": 1}]}
+{"id": "tl-30", "kind": "no-overlap", "query": "how much ram is left", "relevant": [{"note": "linux/free.md", "grade": 2}]}
+{"id": "tl-31", "kind": "no-overlap", "query": "which numeric location does wikipedia map to", "relevant": [{"note": "common/dig.md", "grade": 2}, {"note": "common/nslookup.md", "grade": 1}, {"note": "common/host.md", "grade": 1}]}
+{"id": "tl-32", "kind": "no-overlap", "query": "when was this box last powered on", "relevant": [{"note": "common/uptime.md", "grade": 2}]}
+{"id": "tl-33", "kind": "no-overlap", "query": "rip the soundtrack from a film clip", "relevant": [{"note": "common/ffmpeg.md", "grade": 2}, {"note": "common/lame.md", "grade": 1}]}
+{"id": "tl-34", "kind": "no-overlap", "query": "peek inside a compressed bundle prior to unpacking", "relevant": [{"note": "common/unzip.md", "grade": 2}, {"note": "common/tar.md", "grade": 1}]}

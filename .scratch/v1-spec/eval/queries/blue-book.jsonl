@@ -1,0 +1,35 @@
+{"id": "bb-01", "kind": "keyword", "query": "badblocks disk health", "relevant": [{"note": "badblocks.md", "grade": 2}, {"note": "hard_drive_health.md", "grade": 1}]}
+{"id": "bb-02", "kind": "keyword", "query": "wake on lan", "relevant": [{"note": "wake_on_lan.md", "grade": 2}]}
+{"id": "bb-03", "kind": "keyword", "query": "sanoid syncoid snapshots", "relevant": [{"note": "sanoid.md", "grade": 2}]}
+{"id": "bb-04", "kind": "keyword", "query": "XY problem", "relevant": [{"note": "psychology/the_xy_problem.md", "grade": 2}]}
+{"id": "bb-05", "kind": "keyword", "query": "calver", "relevant": [{"note": "calendar_versioning.md", "grade": 2}]}
+{"id": "bb-06", "kind": "keyword", "query": "conventional comments labels decorations", "relevant": [{"note": "conventional_comments.md", "grade": 2}]}
+{"id": "bb-07", "kind": "keyword", "query": "tenacity retry", "relevant": [{"note": "tenacity.md", "grade": 2}]}
+{"id": "bb-08", "kind": "keyword", "query": "memtest86", "relevant": [{"note": "memtest.md", "grade": 2}]}
+{"id": "bb-09", "kind": "keyword", "query": "repository pattern", "relevant": [{"note": "architecture/repository_pattern.md", "grade": 2}]}
+{"id": "bb-10", "kind": "keyword", "query": "fail2ban unban IP", "relevant": [{"note": "linux/fail2ban.md", "grade": 2}]}
+{"id": "bb-11", "kind": "keyword", "query": "letsencrypt renew certificate", "relevant": [{"note": "letsencrypt.md", "grade": 2, "heading": "Manually renew a certificate"}]}
+{"id": "bb-12", "kind": "keyword", "query": "canary tokens", "relevant": [{"note": "canary_tokens.md", "grade": 2}]}
+{"id": "bb-13", "kind": "paraphrase", "query": "how does caffeine affect sleep", "relevant": [{"note": "sleep.md", "grade": 2, "heading": "Caffeine"}]}
+{"id": "bb-14", "kind": "paraphrase", "query": "is a deep dental cleaning worth it", "relevant": [{"note": "teeth_deep_cleaning.md", "grade": 2}, {"note": "teeth.md", "grade": 1}]}
+{"id": "bb-15", "kind": "paraphrase", "query": "when should I bump the major version", "relevant": [{"note": "semantic_versioning.md", "grade": 2, "heading": "When to do a major release"}]}
+{"id": "bb-16", "kind": "paraphrase", "query": "version numbers based on the release date", "relevant": [{"note": "calendar_versioning.md", "grade": 2}]}
+{"id": "bb-17", "kind": "paraphrase", "query": "retry a python function with exponential backoff", "relevant": [{"note": "tenacity.md", "grade": 2, "heading": "Waiting before retrying"}]}
+{"id": "bb-18", "kind": "paraphrase", "query": "check my RAM for errors", "relevant": [{"note": "memtest.md", "grade": 2}, {"note": "ecc.md", "grade": 1}]}
+{"id": "bb-19", "kind": "paraphrase", "query": "turn on a computer remotely over the network", "relevant": [{"note": "wake_on_lan.md", "grade": 2}]}
+{"id": "bb-20", "kind": "paraphrase", "query": "someone asks about their attempted fix instead of the real problem", "relevant": [{"note": "psychology/the_xy_problem.md", "grade": 2}]}
+{"id": "bb-21", "kind": "paraphrase", "query": "collect feedback from the team without revealing who said it", "relevant": [{"note": "anonymous_feedback.md", "grade": 2}]}
+{"id": "bb-22", "kind": "paraphrase", "query": "defer a task until a future date in getting things done", "relevant": [{"note": "gtd.md", "grade": 2, "heading": "Tickler management"}]}
+{"id": "bb-23", "kind": "paraphrase", "query": "free SSL certificates for HTTPS", "relevant": [{"note": "letsencrypt.md", "grade": 2}]}
+{"id": "bb-24", "kind": "paraphrase", "query": "update DNS when my home IP address changes", "relevant": [{"note": "dynamicdns.md", "grade": 2}]}
+{"id": "bb-25", "kind": "paraphrase", "query": "memory that detects and corrects bit errors", "relevant": [{"note": "ecc.md", "grade": 2}, {"note": "ram.md", "grade": 1}]}
+{"id": "bb-26", "kind": "no-overlap", "query": "tripwire file that alerts you when an intruder touches it", "relevant": [{"note": "canary_tokens.md", "grade": 2}]}
+{"id": "bb-27", "kind": "no-overlap", "query": "cramming for an exam without rest", "relevant": [{"note": "sleep.md", "grade": 2, "heading": "All-nighters"}]}
+{"id": "bb-28", "kind": "no-overlap", "query": "they want to numb me and scrape below the gumline", "relevant": [{"note": "teeth_deep_cleaning.md", "grade": 2, "heading": "Why do we need deep cleaning"}]}
+{"id": "bb-29", "kind": "no-overlap", "query": "postpone costly work till someone asks for it", "relevant": [{"note": "lazy_loading.md", "grade": 2}]}
+{"id": "bb-30", "kind": "no-overlap", "query": "phone app to jot down spending for my bookkeeping", "relevant": [{"note": "cone.md", "grade": 2}]}
+{"id": "bb-31", "kind": "no-overlap", "query": "block attackers who keep guessing passwords", "relevant": [{"note": "linux/fail2ban.md", "grade": 2}]}
+{"id": "bb-32", "kind": "no-overlap", "query": "why cooperation emerges among selfish agents", "relevant": [{"note": "game_theory.md", "grade": 2}]}
+{"id": "bb-33", "kind": "no-overlap", "query": "stitching a handmade journal", "relevant": [{"note": "book_binding.md", "grade": 2}]}
+{"id": "bb-34", "kind": "no-overlap", "query": "power up my desktop from my phone", "relevant": [{"note": "wake_on_lan.md", "grade": 2}]}
+{"id": "bb-35", "kind": "no-overlap", "query": "early hints before a spinning platter crashes", "relevant": [{"note": "hard_drive_health.md", "grade": 2}, {"note": "badblocks.md", "grade": 1}, {"note": "smartctl.md", "grade": 1}]}
