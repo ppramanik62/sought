@@ -42,7 +42,7 @@ A v1 spec ready for `/to-spec` and `/to-tickets`, with the visual direction, UI 
 
 ## Not yet specified
 
-Nothing. Every ticket is resolved. The spec is written: [spec.md](spec.md) (`ready-for-agent`). Next: `/to-tickets`.
+Nothing. Every ticket is resolved. The spec is written: [spec.md](spec.md) (`ready-for-agent`). Build tickets are [19 to 45](issues/), starting with 19 (workspace and CI); 19, 20, 21 and 44 need the user.
 
 ## Out of scope
 
