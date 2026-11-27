@@ -177,6 +177,15 @@ Index structures that find close vectors without checking all of them, trading a
 **Nearest neighbours**
 The stored vectors closest to a given vector, usually by cosine similarity. "Find related" is a nearest-neighbour lookup with a passage's own vector as the query. Here: the meaning side of the reader margin (ticket 15).
 
+**Dimensionality reduction (PCA, t-SNE, UMAP)**
+Squeezing many-dimensional vectors down to two so they can be drawn as dots on a map. PCA keeps the directions with the most spread and is fast but blurs local detail. t-SNE and UMAP try to keep each point's close neighbours close, at the cost of distorting distances between far-apart groups, and they give a different picture on every run. Here: tried for the map of meaning; even the best (t-SNE) kept under half of each note's real neighbours. See ticket 18.
+
+**Neighbour preservation**
+How much of a point's true neighbourhood survives a projection: the share of its k nearest neighbours in the full vectors that are still among its k nearest on the 2D map. 1.0 means the map is faithful; low values mean dots that look close aren't. Here: 0.32 to 0.47 for t-SNE, which is why the map was cut. See ticket 18.
+
+**k-means clustering**
+Splitting points into k groups by repeatedly assigning each point to the nearest group centre and moving the centres. Here: used in the map prototype to put labels on regions. See ticket 18.
+
 **More like this**
 Using a document as a word-search query by picking its most distinctive terms, usually the ones with the highest IDF, instead of every word. Here: the margin's word side uses a passage's 12 rarest terms (ticket 15).
 
@@ -252,6 +261,24 @@ The freedesktop.org convention for where apps keep config (`~/.config`), data (`
 
 **inotify**
 The Linux kernel's way of telling a program that files changed, without rescanning. Each watched folder uses one "watch", and there is a per-user limit. Here: how an open app notices edited notes. See ticket 07.
+
+**First frame / window mapped**
+The first frame is the first complete picture the app draws. A window is "mapped" when the compositor (on Wayland, Hyprland or GNOME's Mutter) actually shows it, a few ms later. Here: the 200 ms launch target is measured to the window being mapped. See ticket 17.
+
+**Page cache, cold and warm launch**
+Linux keeps recently read files in spare memory (the page cache), so a second read comes from RAM instead of disk. A warm launch finds the app's binary and files already there; a cold launch, such as the first after a reboot, reads them from disk. Here: cold adds 20 to 30 ms to launch. See ticket 17.
+
+**GPU adapter and Vulkan driver**
+An adapter is one way to reach a graphics card: a card plus an API such as Vulkan or OpenGL. Each card's Vulkan support comes from a driver the Vulkan loader finds through a small JSON file (an ICD). Before drawing anything, a GPU app picks an adapter, and asking every driver costs time. Here: GPUI probes them all at launch, about 115 ms. See ticket 17.
+
+**Hybrid graphics**
+A laptop with a power-saving integrated GPU (here Intel) and a faster discrete one (here NVIDIA). The desktop usually runs on the integrated one. Here: probing the NVIDIA driver costs about 55 ms at every launch even though the Intel GPU is used. See ticket 17.
+
+**Shader cache**
+Shaders are small programs that run on the GPU. The driver compiles them on first use and keeps the result on disk (Mesa: `~/.cache/mesa_shader_cache`). Here: the first launch, or the first after a driver update, compiles them and takes about 110 ms longer. See tickets 02 and 17.
+
+**Settings portal and colour scheme**
+A desktop service on D-Bus that tells apps system settings such as light or dark (`org.freedesktop.appearance color-scheme`: 1 is dark, 2 is light, 0 is no preference). Here: Sought asks it once before opening the window, because GPUI learns it too late and would flash the wrong theme. See ticket 17.
 
 **Flatpak, sandbox and portals**
 Flatpak runs an app in a sandbox that sees only what it's granted. Portals are system dialogs (folder picker, open-URI) through which a sandboxed app asks for access. Here: why Flathub waits until after v1. See ticket 11. Outside Flatpak, Sought still uses the folder-picker portal, which needs a backend package (`xdg-desktop-portal-gtk`, `-gnome` or KDE's); without one, first run falls back to a typed path. See ticket 14.

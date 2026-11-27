@@ -17,7 +17,7 @@ A v1 spec ready for `/to-spec` and `/to-tickets`, with the visual direction, UI 
 - Audience: Obsidian users first, but nothing may assume a vault's structure. Discover frontmatter keys, headings, links and tags; ignore what isn't there.
 - Platform: Linux only. No packaging constraint beyond being a normal installable Linux app. File types: Markdown only. Language: English only.
 - v1 surfaces: search with passage results, why-it-matched marks, an extractive answer card, and the reader with related passages in the margin. Two use cases: search first, and reading any file in a vault from a file tree (see [File browsing](issues/13-file-browsing.md)).
-- Targets: results update within one frame per keystroke at 20k notes, usable at 100k notes, window visible in under 200 ms from launch.
+- Targets: results update within one frame per keystroke at 20k notes, usable at 100k notes, window visible in under 200 ms from a warm launch at 20k notes (250 ms cold at 100k; see [Startup sequence](issues/17-startup-sequence.md)).
 
 ## Decisions so far
 
@@ -37,13 +37,13 @@ A v1 spec ready for `/to-spec` and `/to-tickets`, with the visual direction, UI 
 - [First run](issues/14-first-run.md): the empty window lists Obsidian vaults found in `obsidian.json` beside "Choose a folder", with a path field when no portal backend exists. A counting scan refuses folders with no notes and warns above 100k. The tree and the most recently modified note appear at once; search runs on committed segments with a count, and results re-run only on a keystroke or when the build ends. Progress is one muted line, and quitting mid-build resumes. Launcher and update offers come one at a time at the foot of the left pane. No network unless updates are accepted.
 - [Reader margins](issues/15-reader-margins.md): the margin follows the current passage at the reading line (arrival passage first, first passage for tree opens); blink-8M neighbours and a 12-rarest-term BM25 query, each with its own cut-off, fused by RRF, at most 5; same-note passages hidden, trail notes muted, no links; sticky Related above the outline, closest-sentence snippets, `Alt+R`; below 1180 px a side sheet (amends 01); lookups after 150 ms of stillness, off the UI thread, cached per passage; `Ctrl+\` and a Settings toggle hide it (amends 09).
 - [Obsidian awareness](issues/16-obsidian-awareness.md): links resolve like Obsidian (path, then filename, nearest wins; `#heading` and `#^id` to passages) on click, with no stored link graph; click follows in the reader, `Ctrl+click` opens outside; note embeds as one-level quoted blocks, not indexed into the host; quiet callouts, grey highlights, hidden comments, Dataview as labelled code; `#tag` is a search filter over frontmatter and body tags; `[[alias]]` stays unresolved; links indexed as displayed text; `obsidian://open?path=` (amends 09); no gating on `.obsidian`, Markdown links treated alike; collapsed Properties row under the title.
+- [Startup sequence](issues/17-startup-sequence.md): everything in the first frame (the tree at the open note, a focused empty search box, the last note read from disk) is loaded in `main` before the window opens, so the frame lands complete with no skeleton. Window mapped at 193 ms warm at 20k, 209 ms at 100k, 214 to 241 ms cold, 305 ms with an empty shader cache; about 115 ms of it is GPUI's wgpu adapter probe, 55 ms of that the NVIDIA driver on a hybrid laptop. blink-8M loads on a thread from the start of `main` and is ready about 10 ms after the first frame, so nothing shows meaning as pending. The rescan (20k 70 ms, 100k 320 ms) and inotify run after the first frame and show nothing; a deleted open note is reported in the first frame. Theme read from the portal synchronously (1.5 ms), because GPUI reports light first on Wayland and flashes. Target: 200 ms warm at 20k, 250 ms cold at 100k, first launch after a driver update exempt; cut the adapter probe (patch GPUI to try the compositor's GPU first, or remember the last working Vulkan driver) to reach 143 ms. The prototype was deleted after the decision.
+
+- [Map of meaning](issues/18-map-of-meaning.md): out of scope for v1. A t-SNE map of blink-8M note vectors keeps 32 to 47% of each note's 10 real neighbours (UMAP 29 to 45%, PCA 2 to 25%). A rebuild moves notes 10 to 21% of the map's width. Its neighbours of the top results found 13 of 55 relevant notes the ranking missed, the same as the margin's real neighbours. In foldered vaults it largely redraws the folder tree. Layout takes 41 s at 20k notes and 106 s at 100k. The prototype was deleted after the decision.
 
 ## Not yet specified
 
-Filed as tickets, in the order to take them:
-
-- [Startup sequence](issues/17-startup-sequence.md): what appears first and whether 200 ms holds; built and measured in GPUI.
-- [Map of meaning](issues/18-map-of-meaning.md): whether it earns its place, and if so where and how it's drawn.
+Nothing. Every ticket is resolved; the map is ready for `/to-spec`.
 
 ## Out of scope
 
@@ -55,6 +55,7 @@ Filed as tickets, in the order to take them:
 - PDF and plain-text indexing: after v1; PDF extraction is a project of its own.
 - Text generation: after v1; the extractive answer card covers v1. Keep decisions compatible with adding it later.
 - The time strip and the desk of pinned passages: after v1.
+- The map of meaning: after v1, and only with a purpose a test can check. See [Map of meaning](issues/18-map-of-meaning.md).
 - Backlinks and a stored link graph (a "Linked" margin group): after v1. See [Obsidian awareness](issues/16-obsidian-awareness.md).
 - Editing notes or writing anything into a vault: never.
 - A global hotkey and a resident background process: it's an ordinary installable app.
