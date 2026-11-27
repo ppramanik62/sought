@@ -251,6 +251,29 @@ Differences too small, given how few queries we have, to tell from chance. Here:
 **Throughput vs quality trade-off**
 The recurring pattern: static embeddings are about 1000x faster and weaker; transformers are better and slow to index. Here: the reason v1 ships static only.
 
+## Building and testing
+
+**Test seam**
+A boundary in the code where a test can drive the program and watch the result without reaching inside. One high seam is best, because tests there survive refactors underneath. Here: the engine library is the main seam, plus the headless app state and the install command. See `.scratch/v1-spec/spec.md`.
+
+**Headless**
+Running without drawing a window. A headless app state takes the same events the UI would send (keys, results, file changes) and produces what the screen should show, so tests can check it without a GPU. Here: all non-drawing UI behaviour lives in one headless app state.
+
+**Fixture**
+A small, fixed piece of test data written for a test. Here: tiny folders of hand-written Markdown that each test builds into a real index.
+
+**Deterministic simulation**
+A test that replays a seeded random sequence of events (edits, syncs, crashes), so any failure can be reproduced exactly from its seed. Here: after a random run of edits and simulated crashes, search must give the same results as a fresh build of the same files.
+
+**Hot path**
+The code that runs most often or most urgently, where every microsecond shows. Here: what runs on each keystroke (word lookup, vector scan, fusion), the related lookup and the note finder. These must not allocate memory after startup. See the spec's "Engineering constraints".
+
+**Global allocator (panicking)**
+Rust lets a program replace the function that hands out heap memory. A test can install one that crashes on any allocation after startup, which proves a hot path reuses its buffers instead of allocating new ones.
+
+**Evaluation gate**
+A check that fails the build when quality drops below a set target. Here: an xtask that scores ranking on the three evaluation vaults against ticket 08's held-out targets.
+
 ## Shipping a Linux app
 
 **glibc floor**
