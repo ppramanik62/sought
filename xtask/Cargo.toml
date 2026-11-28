@@ -1,0 +1,15 @@
+[package]
+name = "xtask"
+description = "Repo tooling: CI checks, the glibc floor check and the third-party licence list."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+# Reads `cargo metadata` output for the licence list. Already in the app's tree through GPUI.
+serde_json.workspace = true

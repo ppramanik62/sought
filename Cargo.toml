@@ -1,7 +1,7 @@
 # One workspace, three parts. See "Workspace layout" in docs/design-notes.md.
 [workspace]
 resolver = "3"
-members = ["crates/engine", "crates/app"]
+members = ["crates/engine", "crates/app", "xtask"]
 default-members = ["crates/engine", "crates/app"]
 
 [workspace.package]
@@ -25,6 +25,9 @@ gpui_platform = { package = "gpui-pre-platform", version = "=0.3.14", default-fe
 ] }
 gpui-base = { version = "=0.11.0" }
 gpui-component = { version = "=0.11.0" }
+
+# Tooling only (xtask). Never linked into `sought`.
+serde_json = { version = "1.0.149" }
 
 [workspace.lints.rust]
 missing_docs = "warn"

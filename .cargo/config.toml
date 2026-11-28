@@ -1,0 +1,3 @@
+[alias]
+# `cargo xtask <task>` runs the repo's tooling. See xtask/src/main.rs for the task list.
+xtask = "run --quiet --package xtask --"
