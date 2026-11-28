@@ -1,6 +1,9 @@
-# Every check runs inside ubuntu:22.04, the oldest distro Sought supports, so the release
+# Every job runs inside ubuntu:22.04, the oldest distro Sought supports, so the release
 # binary built here links against glibc 2.35 and the floor check means something.
-# The checks themselves live in `cargo xtask ci`, so they run the same locally.
+# The checks themselves live in `cargo xtask`, so they run the same locally.
+#
+# Two jobs run in parallel: the checks, and the release build with the glibc floor. Each
+# keeps its own dependency cache, so a warm run rebuilds only this repo's crates.
 name: CI
 
 on:
@@ -11,15 +14,23 @@ on:
 permissions:
   contents: read
 
+# A newer push to the same branch makes the older run pointless.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  DEBIAN_FRONTEND: noninteractive
+
 jobs:
   check:
+    name: Checks (fmt, clippy, tests, cargo deny, licence list)
     runs-on: ubuntu-latest
     container: ubuntu:22.04
-    env:
-      CARGO_TERM_COLOR: always
-      DEBIAN_FRONTEND: noninteractive
     steps:
-      # Keep this list in step with "Build dependencies" in docs/design-notes.md.
+      # Keep this list in step with "Build dependencies" in docs/design-notes.md, and with
+      # the same step in the release job below.
       - name: Install build dependencies
         run: |
           apt-get update
@@ -39,11 +50,36 @@ jobs:
 
       - uses: Swatinem/rust-cache@v2
 
-      - name: Install cargo-deny
-        run: cargo install cargo-deny --version 0.22.2 --locked
+      # A prebuilt binary; compiling cargo-deny from source took two minutes a run.
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-deny@0.22.2
 
-      - name: Check (fmt, clippy, tests, cargo deny, licence list)
+      - name: Check
         run: cargo xtask ci
+
+  release:
+    name: Release build and glibc floor
+    runs-on: ubuntu-latest
+    container: ubuntu:22.04
+    steps:
+      - name: Install build dependencies
+        run: |
+          apt-get update
+          apt-get install --yes --no-install-recommends \
+            binutils build-essential ca-certificates curl git pkg-config \
+            libfontconfig-dev libfreetype-dev libwayland-dev \
+            libxcb1-dev libxkbcommon-dev libxkbcommon-x11-dev
+
+      - uses: actions/checkout@v4
+
+      - name: Install rustup
+        run: |
+          curl --proto '=https' --tlsv1.2 --silent --show-error --fail https://sh.rustup.rs \
+            | sh -s -- -y --profile minimal --default-toolchain none
+          echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+
+      - uses: Swatinem/rust-cache@v2
 
       - name: Build the release binary
         run: cargo build --release --locked --package sought

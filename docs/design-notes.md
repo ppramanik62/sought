@@ -28,7 +28,7 @@ The release binary has to run on Ubuntu 22.04 (glibc 2.35) and newer. A binary o
 
 ## Build dependencies
 
-The binary links `libxcb`, `libxkbcommon` and `libxkbcommon-x11` besides glibc. Building it on Ubuntu 22.04 needs `pkg-config`, a C toolchain, `libxcb1-dev`, `libxkbcommon-dev`, `libxkbcommon-x11-dev`, `libwayland-dev`, `libfontconfig-dev` and `libfreetype-dev`. The list lives in `.github/workflows/ci.yml`; keep the two in step.
+The binary links `libxcb`, `libxkbcommon` and `libxkbcommon-x11` besides glibc. Building it on Ubuntu 22.04 needs `pkg-config`, a C toolchain, `libxcb1-dev`, `libxkbcommon-dev`, `libxkbcommon-x11-dev`, `libwayland-dev`, `libfontconfig-dev` and `libfreetype-dev`. The list lives in both jobs of `.github/workflows/ci.yml`; keep all three in step.
 
 ## Licences
 
