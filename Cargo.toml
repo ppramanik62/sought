@@ -1,0 +1,58 @@
+# One workspace, three parts. See "Workspace layout" in docs/design-notes.md.
+[workspace]
+resolver = "3"
+members = ["crates/engine", "crates/app"]
+default-members = ["crates/engine", "crates/app"]
+
+[workspace.package]
+version = "0.0.0"
+edition = "2024"
+rust-version = "1.98"
+license = "MIT OR Apache-2.0"
+publish = false
+
+[workspace.dependencies]
+sought-engine = { path = "crates/engine" }
+
+# GPUI is pre-1.0 and breaks often, so every GPUI crate is pinned exactly and an upgrade
+# is a deliberate task (ADR 0004). `gpui-base` is listed even though only `gpui-component`
+# names it today, so that its version is held by this file rather than by a range in
+# `gpui-component`'s manifest.
+gpui = { package = "gpui-pre", version = "=0.3.14" }
+gpui_platform = { package = "gpui-pre-platform", version = "=0.3.14", default-features = false, features = [
+    "wayland",
+    "x11",
+] }
+gpui-base = { version = "=0.11.0" }
+gpui-component = { version = "=0.11.0" }
+
+[workspace.lints.rust]
+missing_docs = "warn"
+unsafe_op_in_unsafe_fn = "warn"
+
+[workspace.lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+# Hard rules from docs/design-standards.md that clippy can check.
+unwrap_used = "warn"
+as_conversions = "warn"
+arithmetic_side_effects = "warn"
+undocumented_unsafe_blocks = "warn"
+large_types_passed_by_value = "warn"
+missing_docs_in_private_items = "warn"
+wildcard_enum_match_arm = "warn"
+let_underscore_must_use = "warn"
+dbg_macro = "warn"
+todo = "warn"
+unimplemented = "warn"
+too_many_lines = "warn"
+
+[profile.release]
+# A failed assertion must really crash, and overflow must never wrap silently, in the build
+# users run. See "Release profile" in docs/design-notes.md.
+panic = "abort"
+overflow-checks = true
+debug-assertions = false
+opt-level = 3
+lto = "thin"
+codegen-units = 16
+strip = false

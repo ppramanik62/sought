@@ -1,0 +1,14 @@
+# Hard limit from docs/design-standards.md: no function longer than 70 lines.
+too-many-lines-threshold = 70
+
+# `debug_assert!` vanishes from release builds, where the bugs that matter happen.
+disallowed-macros = [
+    { path = "std::debug_assert", reason = "use assert!: it must hold in release builds too" },
+    { path = "std::debug_assert_eq", reason = "use assert_eq!: it must hold in release builds too" },
+    { path = "std::debug_assert_ne", reason = "use assert_ne!: it must hold in release builds too" },
+]
+
+# `catch_unwind` would hide a failed assertion; the only correct response is to crash.
+disallowed-methods = [
+    { path = "std::panic::catch_unwind", reason = "never catch panics; a failed assertion must crash" },
+]

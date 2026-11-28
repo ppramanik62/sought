@@ -1,0 +1,6 @@
+# Every build, on every machine and in CI, uses this compiler and its lints.
+# Keep `rust-version` in Cargo.toml at the same minor version.
+[toolchain]
+channel = "1.98.1"
+components = ["rustfmt", "clippy"]
+profile = "minimal"
