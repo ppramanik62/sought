@@ -274,6 +274,24 @@ Rust lets a program replace the function that hands out heap memory. A test can 
 **Evaluation gate**
 A check that fails the build when quality drops below a set target. Here: an xtask that scores ranking on the three evaluation vaults against ticket 08's held-out targets.
 
+**Cargo workspace**
+Several Rust packages (crates) in one repository that share one `Cargo.lock`, one `target/` build folder and settings such as lints and the release profile. Here: the engine library, the `sought` app and the xtask (ticket 19).
+
+**Lint (clippy)**
+An automatic check that flags code that compiles but is risky or against a rule, such as `unwrap()` or a silent `as` cast. Clippy is Rust's lint tool. CI treats every lint warning as an error, so a rule in the design standards that a lint can check is checked on every change. Here: the workspace `[lints]` table and `clippy.toml` (ticket 19).
+
+**Toolchain pin**
+Fixing the exact Rust compiler version in `rust-toolchain.toml`, so every machine and CI build with the same compiler and see the same lints. Here: Rust 1.98.1 (ticket 19).
+
+**Lockfile (`Cargo.lock`)**
+The file that records the exact version of every dependency, direct or indirect. Committing it means a build next year uses the same code as today's. Here: committed from ticket 19 on.
+
+**xtask**
+A small Rust program inside the repo that does chores scripts would usually do, run as `cargo xtask <task>`. It works the same on every machine and gets the compiler's checks. Here: `cargo xtask ci`, `glibc-floor` and `licences` (ticket 19), later the evaluation gate.
+
+**cargo deny**
+A tool that checks the dependency tree against rules: only allowed licences, no crates with known security advisories, no unknown download sources. Here: `deny.toml`, run in CI (ticket 19).
+
 ## Shipping a Linux app
 
 **glibc floor**
@@ -308,3 +326,15 @@ Flatpak runs an app in a sandbox that sees only what it's granted. Portals are s
 
 **SHA-256 check**
 Comparing a download's SHA-256 hash with a published value, so a corrupted or swapped file is rejected. Here: the installer and the self-update. See ticket 11.
+
+**Permissive licence (MIT, Apache-2.0)**
+A licence that lets anyone use, change and redistribute the code, including in closed-source products, as long as they keep the copyright notice. MIT is a few lines. Apache-2.0 is longer and adds an explicit patent grant: contributors promise not to sue users over patents covering their contributions. Contrast copyleft licences such as GPL, which require derived work to stay open. Here: why Slint was ruled out (ticket 02) and what ticket 19 asks the user to pick.
+
+**Dual licensing (MIT OR Apache-2.0)**
+Offering the same code under two licences and letting each user pick the one that suits them. Most Rust crates, and Rust itself, use `MIT OR Apache-2.0`: Apache's patent grant for those who want it, MIT's short text for projects that can't take Apache (GPLv2 is incompatible with it). It costs two licence files and one line in `Cargo.toml`. Here: the suggested choice for ticket 19.
+
+**Weak copyleft (MPL-2.0)**
+A licence that keeps only its own files open: if you change an MPL file you must share that file's changes, but the rest of your program can use any licence. Contrast GPL, which covers the whole program. Here: one crate in GPUI's tree, `option-ext`, is MPL-2.0. Shipping it unchanged with its licence text is allowed (ticket 19).
+
+**Third-party licence list**
+A file shipped with an app that names every library compiled into it and includes their licence texts, which most open-source licences require. Here: `THIRD-PARTY-LICENSES.md`, made by `cargo xtask licences` (ticket 19).
