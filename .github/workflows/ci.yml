@@ -1,0 +1,52 @@
+# Every check runs inside ubuntu:22.04, the oldest distro Sought supports, so the release
+# binary built here links against glibc 2.35 and the floor check means something.
+# The checks themselves live in `cargo xtask ci`, so they run the same locally.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    container: ubuntu:22.04
+    env:
+      CARGO_TERM_COLOR: always
+      DEBIAN_FRONTEND: noninteractive
+    steps:
+      # Keep this list in step with "Build dependencies" in docs/design-notes.md.
+      - name: Install build dependencies
+        run: |
+          apt-get update
+          apt-get install --yes --no-install-recommends \
+            binutils build-essential ca-certificates curl git pkg-config \
+            libfontconfig-dev libfreetype-dev libwayland-dev \
+            libxcb1-dev libxkbcommon-dev libxkbcommon-x11-dev
+
+      - uses: actions/checkout@v4
+
+      # rustup reads rust-toolchain.toml, so the pinned compiler is installed on first use.
+      - name: Install rustup
+        run: |
+          curl --proto '=https' --tlsv1.2 --silent --show-error --fail https://sh.rustup.rs \
+            | sh -s -- -y --profile minimal --default-toolchain none
+          echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Install cargo-deny
+        run: cargo install cargo-deny --version 0.22.2 --locked
+
+      - name: Check (fmt, clippy, tests, cargo deny, licence list)
+        run: cargo xtask ci
+
+      - name: Build the release binary
+        run: cargo build --release --locked --package sought
+
+      - name: Check the glibc floor
+        run: cargo xtask glibc-floor target/release/sought
